@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
+/*
+  Airline-inspired palette (NOT official Qantas branding).
+  We avoid logos/trademarks and keep this as a generic "premium airline" look.
+*/
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #121212;
+
+  --brand: #b00020; /* deep red (generic) */
+  --brand-2: #7a0016;
+  --ink: #111827;
+  --muted: #6b7280;
+  --surface: #ffffff;
+  --surface-2: #f7f7f8;
+  --border: #e5e7eb;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0b0b0d;
+    --foreground: #f3f4f6;
+
+    --brand: #ff4d6d;
+    --brand-2: #c81d3a;
+    --ink: #f9fafb;
+    --muted: #9ca3af;
+    --surface: #111114;
+    --surface-2: #17171b;
+    --border: #26262b;
   }
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(1000px 600px at 20% -20%, color-mix(in oklab, var(--brand) 16%, transparent), transparent),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Small utility classes (kept in CSS to avoid Tailwind config changes) */
+.brand-gradient {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 14px 40px rgba(0, 0, 0, 0.06);
+}
+
+.input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  outline: none;
+}
+.input:focus {
+  border-color: color-mix(in oklab, var(--brand) 55%, var(--border));
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 16%, transparent);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.btn-primary {
+  border-color: color-mix(in oklab, var(--brand) 55%, var(--border));
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: white;
 }
