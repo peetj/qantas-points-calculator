@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Qantas Points Trip Calculator (AU · Economy)
 
-## Getting Started
+A small web app to estimate **Qantas Classic Flight Reward** points required for an **Economy** trip within Australia.
 
-First, run the development server:
+It calculates great-circle distance (miles) between airports, maps it to the published Qantas Classic Flight Reward zones,
+then returns the points required (excluding taxes/fees/carrier charges).
+
+## Data sources
+
+- Airports: OurAirports `airports.csv` (AU only)
+  - https://ourairports.com/data/
+- Qantas Classic Flight Reward table (effective for bookings from 5 Aug 2025)
+  - https://www.qantas.com/au/en/frequent-flyer/use-points/classic-flight-rewards/tables.html
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+pnpm gen:airports
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Notes / disclaimers
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Points shown are for **Economy Classic Flight Rewards** only.
+- Taxes, fees and carrier charges are payable in addition to the points.
+- The app does not check Classic Reward availability for specific dates.
+- Qantas does not publicly specify exact rounding rules for miles-to-zone; this app rounds to the nearest mile for zoning.
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT

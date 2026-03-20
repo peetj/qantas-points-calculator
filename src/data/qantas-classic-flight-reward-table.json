@@ -1,0 +1,17 @@
+{
+  "source": "https://www.qantas.com/au/en/frequent-flyer/use-points/classic-flight-rewards/tables.html",
+  "effectiveFrom": "2025-08-05",
+  "notes": "Qantas Classic Flight Reward table (one-way miles). Values exclude taxes/fees/carrier charges. This app uses Economy only for AU domestic V1.",
+  "zones": [
+    { "zone": 1, "minMiles": 0, "maxMiles": 600, "economyPoints": 9200 },
+    { "zone": 2, "minMiles": 601, "maxMiles": 1200, "economyPoints": 13800 },
+    { "zone": 3, "minMiles": 1201, "maxMiles": 2400, "economyPoints": 20700 },
+    { "zone": 4, "minMiles": 2401, "maxMiles": 3600, "economyPoints": 23300 },
+    { "zone": 5, "minMiles": 3601, "maxMiles": 4800, "economyPoints": 29000 },
+    { "zone": 6, "minMiles": 4801, "maxMiles": 5800, "economyPoints": 36200 },
+    { "zone": 7, "minMiles": 5801, "maxMiles": 7000, "economyPoints": 43200 },
+    { "zone": 8, "minMiles": 7001, "maxMiles": 8400, "economyPoints": 48200 },
+    { "zone": 9, "minMiles": 8401, "maxMiles": 9600, "economyPoints": 58900 },
+    { "zone": 10, "minMiles": 9601, "maxMiles": 15000, "economyPoints": 63500 }
+  ]
+}
